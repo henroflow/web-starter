@@ -39,3 +39,8 @@ document.querySelector("#decrement").addEventListener("click", () => {
   count--;
   render();
 });
+
+document.querySelector("#reset").addEventListener("click", () => {
+  count = 0;
+  render();
+});

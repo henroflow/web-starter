@@ -107,7 +107,7 @@ code {
   padding: 0.5em 1em;
   border: 1px solid transparent;
   border-radius: 8px;
-  color: red;
+  color: var(--accent-contrast);
   background: var(--accent);
   cursor: pointer;
   transition: opacity 0.15s;
@@ -135,7 +135,7 @@ code {
   margin-top: var(--space);
 }
 
-.counter .button {
+.counter .button:not(.button--ghost) {
   width: 2.75rem;
   height: 2.75rem;
   padding: 0;
