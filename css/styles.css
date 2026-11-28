@@ -149,3 +149,8 @@ code {
   font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
+
+/* Keep Reset apart from the +/− buttons so it isn't hit by accident. */
+.counter #reset {
+  margin-left: var(--space);
+}
