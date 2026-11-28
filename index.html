@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Web Starter</title>
+    <meta name="description" content="A simple starter page built with plain HTML, CSS and JavaScript." />
+    <link rel="stylesheet" href="css/styles.css" />
+    <script type="module" src="js/main.js"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <h1>Web Starter</h1>
+      <button id="theme-toggle" class="button button--ghost" type="button" aria-pressed="false">
+        Dark mode
+      </button>
+    </header>
+
+    <main class="container">
+      <section class="card">
+        <h2>Hello 👋</h2>
+        <p>This page is plain HTML, CSS and JavaScript. No build step, no dependencies.</p>
+      </section>
+
+      <section class="card">
+        <h2>Counter</h2>
+        <p>A tiny example of JavaScript updating the page.</p>
+        <div class="counter">
+          <button id="decrement" class="button" type="button" aria-label="Decrease">−</button>
+          <output id="count" aria-live="polite">0</output>
+          <button id="increment" class="button" type="button" aria-label="Increase">+</button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>Edit <code>index.html</code>, <code>css/styles.css</code> or <code>js/main.js</code> to get started.</p>
+    </footer>
+  </body>
+</html>
