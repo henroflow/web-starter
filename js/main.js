@@ -11,15 +11,32 @@ function applyTheme(theme) {
   themeToggle.textContent = isDark ? "Light mode" : "Dark mode";
 }
 
-const savedTheme =
-  localStorage.getItem(THEME_KEY) ??
-  (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-applyTheme(savedTheme);
+// localStorage can throw when the browser blocks site data (some private modes),
+// so these helpers fail quietly instead of stopping the whole script.
+function readSavedTheme() {
+  try {
+    const value = localStorage.getItem(THEME_KEY);
+    return value === "dark" || value === "light" ? value : null;
+  } catch {
+    return null;
+  }
+}
+
+function saveTheme(theme) {
+  try {
+    localStorage.setItem(THEME_KEY, theme);
+  } catch {
+    // Storage unavailable: the theme still applies, it just won't be remembered.
+  }
+}
+
+const systemTheme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+applyTheme(readSavedTheme() ?? systemTheme);
 
 themeToggle.addEventListener("click", () => {
   const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
   applyTheme(next);
-  localStorage.setItem(THEME_KEY, next);
+  saveTheme(next);
 });
 
 // ---------- Counter ----------
@@ -37,5 +54,10 @@ document.querySelector("#increment").addEventListener("click", () => {
 
 document.querySelector("#decrement").addEventListener("click", () => {
   count--;
+  render();
+});
+
+document.querySelector("#reset").addEventListener("click", () => {
+  count = 0;
   render();
 });
